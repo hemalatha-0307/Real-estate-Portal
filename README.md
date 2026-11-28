@@ -11,6 +11,30 @@ A Flask-based web application for managing real estate properties.
 - Add and view properties
 - Favorites
 
+## 🏗️ Architecture
+```mermaid
+%%{init: {'theme':'base','themeVariables':{'lineColor':'#9AA5B1','fontFamily':'Inter, sans-serif','clusterBkg':'#FAFBFC','clusterBorder':'#D8DEE4'},'flowchart':{'nodeSpacing':20,'rankSpacing':34,'curve':'basis'}}}%%
+flowchart LR
+    U([👤 Buyer / Seller]):::user --> V[Views<br/>Jinja templates + CSS]:::view
+    subgraph APP["⚙️ Flask app (MVC)"]
+      direction TB
+      C[Controllers<br/>auth · properties · favorites]:::ctrl
+      A[Flask-Login<br/>sessions + login_required]:::ctrl
+      M[Models · SQLAlchemy<br/>User · Property · Review · Inquiry]:::model
+      C --> A
+      C --> M
+    end
+    V <--> C
+    M --> DB[(SQLite)]:::db
+    C --> UP[(static/uploads<br/>property images)]:::db
+
+    classDef user fill:#FDE2E4,stroke:#F4A6AE,color:#333
+    classDef view fill:#E3F6EC,stroke:#9ED9B8,color:#333
+    classDef ctrl fill:#FFF4DC,stroke:#F2D28B,color:#333
+    classDef model fill:#EFE7FB,stroke:#C6B1EE,color:#333
+    classDef db fill:#E2ECFD,stroke:#A7C4F2,color:#333
+```
+
 ## 📐 Design Documentation
 The system was designed end to end before implementation. Each document covers one layer of that design.
 
