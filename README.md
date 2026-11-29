@@ -13,26 +13,68 @@ A Flask-based web application for managing real estate properties.
 
 ## 🏗️ Architecture
 ```mermaid
-%%{init: {'theme':'base','themeVariables':{'lineColor':'#9AA5B1','fontFamily':'Inter, sans-serif','clusterBkg':'#FAFBFC','clusterBorder':'#D8DEE4'},'flowchart':{'nodeSpacing':20,'rankSpacing':34,'curve':'basis'}}}%%
+%%{init: {"theme":"base","themeVariables":{"fontFamily":"Inter, Arial, sans-serif","fontSize":"18px","primaryTextColor":"#0f172a","lineColor":"#9ca3af","edgeLabelBackground":"#ffffff"},"flowchart":{"curve":"basis","nodeSpacing":18,"rankSpacing":38,"padding":10,"diagramPadding":4,"subGraphTitleMargin":{"top":6,"bottom":8}}}}%%
 flowchart LR
-    U([👤 Buyer / Seller]):::user --> V[Views<br/>Jinja templates + CSS]:::view
-    subgraph APP["⚙️ Flask app (MVC)"]
-      direction TB
-      C[Controllers<br/>auth · properties · favorites]:::ctrl
-      A[Flask-Login<br/>sessions + login_required]:::ctrl
-      M[Models · SQLAlchemy<br/>User · Property · Review · Inquiry]:::model
-      C --> A
-      C --> M
+    subgraph USERS["#nbsp;#nbsp;#nbsp;👥 Users#nbsp;#nbsp;#nbsp;"]
+        direction TB
+        A1["👤 Buyer"]:::user
+        A2["👤 Seller"]:::user
     end
-    V <--> C
-    M --> DB[(SQLite)]:::db
-    C --> UP[(static/uploads<br/>property images)]:::db
 
-    classDef user fill:#FDE2E4,stroke:#F4A6AE,color:#333
-    classDef view fill:#E3F6EC,stroke:#9ED9B8,color:#333
-    classDef ctrl fill:#FFF4DC,stroke:#F2D28B,color:#333
-    classDef model fill:#EFE7FB,stroke:#C6B1EE,color:#333
-    classDef db fill:#E2ECFD,stroke:#A7C4F2,color:#333
+    subgraph FE["#nbsp;#nbsp;#nbsp;💻 Frontend · Jinja#nbsp;#nbsp;#nbsp;"]
+        direction TB
+        F1["🔐 Login /<br/>Register"]:::fe
+        F2["🏘️ Property<br/>Listings"]:::fe
+        F3["➕ Add<br/>Property"]:::fe
+        F4["❤️ Favorites"]:::fe
+    end
+
+    subgraph BE["#nbsp;#nbsp;#nbsp;⚙️ Flask Backend#nbsp;#nbsp;#nbsp;"]
+        direction TB
+        B1["/login<br/>/register"]:::be
+        B2["/properties"]:::be
+        B3["/add-property"]:::be
+        B4["/toggle-favorite<br/>/favorites"]:::be
+        B5["🛡️ Flask-Login<br/>sessions"]:::docs
+    end
+
+    subgraph DB["#nbsp;#nbsp;#nbsp;🗄️ SQLite · SQLAlchemy#nbsp;#nbsp;#nbsp;"]
+        direction TB
+        D1[("users")]:::db
+        D2[("properties")]:::db
+        D3[("favorites")]:::db
+        D4[("property<br/>images")]:::db
+    end
+
+    A1 --> F1
+    A2 --> F1
+    F1 --> F2
+    F2 -- seller --> F3
+    F2 -- buyer --> F4
+    F1 --> B1
+    F2 --> B2
+    F3 --> B3
+    F4 --> B4
+    B1 --> B5
+    B1 --> D1
+    B2 --> D2
+    B3 --> D2
+    B3 --> D4
+    B4 --> D3
+
+    classDef user fill:#ffffff,stroke:#c084fc,stroke-width:2.2px,color:#581c87,rx:16,ry:16
+    classDef fe fill:#ffffff,stroke:#60a5fa,stroke-width:2.2px,color:#1e3a8a,rx:16,ry:16
+    classDef be fill:#ffffff,stroke:#34d399,stroke-width:2.2px,color:#064e3b,rx:16,ry:16
+    classDef docs fill:#ffffff,stroke:#34d399,stroke-width:2px,stroke-dasharray:6 4,color:#065f46,rx:16,ry:16
+    classDef db fill:#ffffff,stroke:#fbbf24,stroke-width:2.2px,color:#78350f
+    style USERS fill:#f3e8ff,stroke:#e9d5ff,stroke-width:1px,rx:20,ry:20
+    style FE fill:#dbeafe,stroke:#bfdbfe,stroke-width:1px,rx:20,ry:20
+    style BE fill:#d1fae5,stroke:#a7f3d0,stroke-width:1px,rx:20,ry:20
+    style DB fill:#fef3c7,stroke:#fde68a,stroke-width:1px,rx:20,ry:20
+    linkStyle 0,1 stroke:#c084fc,stroke-width:2.2px
+    linkStyle 2,3,4,5,6,7,8 stroke:#60a5fa,stroke-width:2.2px
+    linkStyle 9 stroke:#34d399,stroke-width:2.2px
+    linkStyle 10,11,12,13,14 stroke:#fbbf24,stroke-width:2.2px
 ```
 
 ## 📐 Design Documentation
