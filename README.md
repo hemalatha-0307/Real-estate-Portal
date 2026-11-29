@@ -8,8 +8,8 @@ A Flask-based web application for managing real estate properties.
 
 ## Features
 - User registration and login
-- Add and view properties
-- Favorites
+- Add and browse properties with type, address, size and amenities
+- Favorites with one-click toggle
 
 ## 🏗️ Architecture
 ```mermaid
@@ -43,7 +43,6 @@ flowchart LR
         D1[("users")]:::db
         D2[("properties")]:::db
         D3[("favorites")]:::db
-        D4[("property<br/>images")]:::db
     end
 
     A1 --> F1
@@ -59,7 +58,6 @@ flowchart LR
     B1 --> D1
     B2 --> D2
     B3 --> D2
-    B3 --> D4
     B4 --> D3
 
     classDef user fill:#ffffff,stroke:#c084fc,stroke-width:2.2px,color:#581c87,rx:16,ry:16
@@ -74,7 +72,7 @@ flowchart LR
     linkStyle 0,1 stroke:#c084fc,stroke-width:2.2px
     linkStyle 2,3,4,5,6,7,8 stroke:#60a5fa,stroke-width:2.2px
     linkStyle 9 stroke:#34d399,stroke-width:2.2px
-    linkStyle 10,11,12,13,14 stroke:#fbbf24,stroke-width:2.2px
+    linkStyle 10,11,12,13 stroke:#fbbf24,stroke-width:2.2px
 ```
 
 ## 📐 Design Documentation
@@ -98,7 +96,7 @@ The system was designed end to end before implementation. Each document covers o
 ## Project Structure
 - `app.py`: Main Flask application (models are defined in `app.py`)
 - `templates/`: HTML templates
-- `static/`: CSS and static files
+- `static/`: CSS
 - `tests/`: Unit tests
 
 ---

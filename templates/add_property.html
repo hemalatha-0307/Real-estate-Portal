@@ -14,7 +14,7 @@
                 <div class="card shadow">
                     <div class="card-body">
                         <h2 class="card-title text-center mb-4">Add Property</h2>
-                        <form method="POST" enctype="multipart/form-data">
+                        <form method="POST">
                             <div class="row">
                                 <div class="col-md-6 mb-3">
                                     <input name="title" class="form-control" placeholder="Property Title" required>
@@ -35,7 +35,7 @@
                                 <textarea name="amenities" class="form-control" placeholder="Amenities (comma-separated)"></textarea>
                             </div>
                             <div class="row">
-                                <div class="col-md-6 mb-3">
+                                <div class="col-md-12 mb-3">
                                     <select name="property_type" class="form-control" required>
                                         <option value="">Select Property Type</option>
                                         <option value="apartment">Apartment</option>
@@ -43,9 +43,6 @@
                                         <option value="land">Land</option>
                                         <option value="commercial">Commercial</option>
                                     </select>
-                                </div>
-                                <div class="col-md-6 mb-3">
-                                    <input type="file" name="images" class="form-control" accept="image/*" multiple>
                                 </div>
                             </div>
                             <div class="row">

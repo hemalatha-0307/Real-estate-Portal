@@ -33,6 +33,9 @@
     <div class="container d-flex justify-content-center align-items-center" style="height: 80vh;">
         <div class="login-form col-md-4">
             <h2 class="text-center mb-4">Welcome Back</h2>
+            {% with messages = get_flashed_messages() %}
+                {% for m in messages %}<div class="alert alert-warning py-2">{{ m }}</div>{% endfor %}
+            {% endwith %}
             <form method="POST">
                 <div class="mb-3">
                     <input name="email" class="form-control" placeholder="Email" required>
